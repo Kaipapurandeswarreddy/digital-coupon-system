@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .failure-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            color: white;
+        }
+        .failure-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: shake 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="failure-container">
+        <div class="failure-icon">❌</div>
+        <h1>Payment Failed</h1>
+        <p>Your payment could not be processed or was cancelled.</p>
+        <p id="transaction-info"></p>
+        <p>Don't worry! You can try again or contact support if needed.</p>
+        
+        <div style="margin-top: 30px;">
+            <button onclick="redirectToMain()" style="
+                background: white; 
+                color: #f44336; 
+                border: none; 
+                padding: 15px 30px; 
+                border-radius: 5px; 
+                cursor: pointer;
+                font-weight: bold;
+                margin: 5px;
+            ">Try Again</button>
+            
+            <button onclick="contactSupport()" style="
+                background: transparent; 
+                color: white; 
+                border: 2px solid white; 
+                padding: 15px 30px; 
+                border-radius: 5px; 
+                cursor: pointer;
+                font-weight: bold;
+                margin: 5px;
+            ">Contact Support</button>
+        </div>
+    </div>
+
+    <script>
+        // Get transaction details
+        const urlParams = new URLSearchParams(window.location.search);
+        const transactionId = urlParams.get('txn');
+
+        if (transactionId) {
+            document.getElementById('transaction-info').textContent = 
+                `Transaction ID: ${transactionId}`;
+        }
+
+        function redirectToMain() {
+            const mainPageUrl = window.location.origin + window.location.pathname.replace('payment-failure.html', 'index.html');
+            window.location.href = mainPageUrl + '#payment_failure_' + transactionId;
+        }
+
+        function contactSupport() {
+            // You can customize this with your support contact method
+            const message = `Payment failed for Transaction ID: ${transactionId}. Please help me complete my coupon purchase.`;
+            const whatsappUrl = `https://wa.me/your_support_number?text=${encodeURIComponent(message)}`;
+            
+            // Or use email
+            const emailUrl = `mailto:support@college-fest.com?subject=Payment Failed - ${transactionId}&body=${encodeURIComponent(message)}`;
+            
+            // Choose your preferred support method
+            window.open(emailUrl, '_blank');
+        }
+
+        // Auto redirect after 10 seconds
+        setTimeout(redirectToMain, 10000);
+    </script>
+</body>
+</html>

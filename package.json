@@ -1,0 +1,42 @@
+{
+  "name": "digital-coupon-system",
+  "version": "1.0.0",
+  "description": "Digital Coupon System for College Fest with Firebase backend",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve .",
+    "deploy:firebase": "firebase deploy",
+    "deploy:netlify": "netlify deploy --prod --dir=.",
+    "install-deps": "npm install -g firebase-tools netlify-cli",
+    "test": "echo \"Open http://localhost:8000 to test the application\" && npm run serve"
+  },
+  "keywords": [
+    "coupon",
+    "qr-code",
+    "firebase",
+    "college-fest",
+    "digital-tickets",
+    "event-management"
+  ],
+  "author": "College Fest Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/digital-coupon-system.git"
+  },
+  "homepage": "https://yoursite.web.app",
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "firebase-tools": "^12.0.0",
+    "netlify-cli": "^17.0.0"
+  },
+  "browserslist": [
+    "defaults",
+    "not IE 11",
+    "not op_mini all"
+  ]
+}

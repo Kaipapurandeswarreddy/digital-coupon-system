@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Digital Coupon System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header admin-header">
+            <div class="header-content">
+                <h1><i class="fas fa-tachometer-alt"></i> Admin Dashboard</h1>
+                <div class="admin-actions">
+                    <span class="admin-user">
+                        <i class="fas fa-user"></i> 
+                        <span id="adminEmail"></span>
+                    </span>
+                    <button onclick="logout()" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Dashboard Stats -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-ticket-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalCoupons">0</h3>
+                        <p>Total Coupons</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="usedCoupons">0</h3>
+                        <p>Used Coupons</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="unusedCoupons">0</h3>
+                        <p>Unused Coupons</p>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-rupee-sign"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalRevenue">₹0</h3>
+                        <p>Total Revenue</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Tabs -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab active" onclick="showTab('coupons')">
+                        <i class="fas fa-list"></i> View Coupons
+                    </button>
+                    <button class="tab" onclick="showTab('issue')">
+                        <i class="fas fa-plus"></i> Issue Coupon
+                    </button>
+                    <button class="tab" onclick="showTab('verification')">
+                        <i class="fas fa-clipboard-check"></i> Payment Verification
+                    </button>
+                    <button class="tab" onclick="showTab('scanner')">
+                        <i class="fas fa-qrcode"></i> Scanner
+                    </button>
+                </div>
+
+                <!-- Coupons Tab -->
+                <div id="couponsTab" class="tab-content active">
+                    <div class="filters-container">
+                        <div class="filters">
+                            <div class="filter-group">
+                                <label for="paymentFilter">Payment Type:</label>
+                                <select id="paymentFilter" onchange="applyFilters()">
+                                    <option value="">All</option>
+                                    <option value="UPI">UPI</option>
+                                    <option value="Handcash">Hand Cash</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="statusFilter">Status:</label>
+                                <select id="statusFilter" onchange="applyFilters()">
+                                    <option value="">All</option>
+                                    <option value="unused">Unused</option>
+                                    <option value="used">Used</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="dateFilter">Date:</label>
+                                <input type="date" id="dateFilter" onchange="applyFilters()">
+                            </div>
+                            
+                            <button onclick="clearFilters()" class="clear-filters-btn">
+                                <i class="fas fa-times"></i> Clear
+                            </button>
+                        </div>
+                        
+                        <div class="search-container">
+                            <input type="text" id="searchInput" placeholder="Search by name, roll no, or coupon ID..." 
+                                   oninput="applyFilters()">
+                            <i class="fas fa-search"></i>
+                        </div>
+                    </div>
+
+                    <div class="coupons-table-container">
+                        <table class="coupons-table">
+                            <thead>
+                                <tr>
+                                    <th>Coupon ID</th>
+                                    <th>Name</th>
+                                    <th>Roll No</th>
+                                    <th>Phone</th>
+                                    <th>Payment</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="couponsTableBody">
+                                <!-- Coupons will be populated here -->
+                            </tbody>
+                        </table>
+                        
+                        <div id="noCoupons" class="no-data" style="display: none;">
+                            <i class="fas fa-ticket-alt"></i>
+                            <p>No coupons found</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Issue Coupon Tab -->
+                <div id="issueTab" class="tab-content">
+                    <div class="issue-coupon-container">
+                        <h3><i class="fas fa-plus-circle"></i> Issue Hand Cash Coupon</h3>
+                        <p class="issue-note">Use this form to manually issue coupons for hand cash payments</p>
+                        
+                        <form id="issueCouponForm" class="issue-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="issueName">
+                                        <i class="fas fa-user"></i> Student Name
+                                    </label>
+                                    <input type="text" id="issueName" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="issueRollNo">
+                                        <i class="fas fa-id-card"></i> Roll No / Student ID
+                                    </label>
+                                    <input type="text" id="issueRollNo" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="issuePhone">
+                                        <i class="fas fa-phone"></i> Phone Number
+                                    </label>
+                                    <input type="tel" id="issuePhone" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="issueAmount">
+                                        <i class="fas fa-rupee-sign"></i> Amount Received
+                                    </label>
+                                    <input type="number" id="issueAmount" value="50" required>
+                                </div>
+                            </div>
+                            
+                            <button type="submit" class="issue-btn">
+                                <i class="fas fa-ticket-alt"></i> Issue Coupon
+                            </button>
+                        </form>
+                        
+                        <!-- Issue Result -->
+                        <div id="issueResult" class="issue-result" style="display: none;">
+                            <div class="success-message">
+                                <i class="fas fa-check-circle"></i>
+                                <h4>Coupon Issued Successfully!</h4>
+                            </div>
+                            
+                            <div class="issued-coupon-details">
+                                <div class="coupon-info">
+                                    <div class="info-item">
+                                        <span class="label">Coupon ID:</span>
+                                        <span class="value" id="issuedCouponId"></span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Student:</span>
+                                        <span class="value" id="issuedStudentName"></span>
+                                    </div>
+                                    <div class="info-item">
+                                        <span class="label">Amount:</span>
+                                        <span class="value" id="issuedAmount"></span>
+                                    </div>
+                                </div>
+                                
+                                <div class="issued-qr">
+                                    <h5>QR Code for Student</h5>
+                                    <div id="issuedQRCode" class="qr-display"></div>
+                                </div>
+                            </div>
+                            
+                            <button onclick="printCoupon()" class="print-btn">
+                                <i class="fas fa-print"></i> Print Coupon
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Verification Tab -->
+                <div id="verificationTab" class="tab-content">
+                    <div class="verification-container">
+                        <h3><i class="fas fa-clipboard-check"></i> Payment Verification</h3>
+                        <p class="verification-note">Review and approve/reject pending transactions. <strong>Approved transactions will be moved to the main database. Rejected transactions will be permanently deleted.</strong></p>
+                        
+                        <div class="verification-filters">
+                            <div class="filter-group">
+                                <label for="verificationStatusFilter">Status:</label>
+                                <select id="verificationStatusFilter" onchange="applyVerificationFilters()">
+                                    <option value="" selected>All Pending</option>
+                                    <option value="pending">Pending Only</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="verificationPaymentFilter">Payment Type:</label>
+                                <select id="verificationPaymentFilter" onchange="applyVerificationFilters()">
+                                    <option value="">All</option>
+                                    <option value="UPI">UPI</option>
+                                    <option value="Handcash">Hand Cash</option>
+                                </select>
+                            </div>
+                            
+                            <div class="filter-group">
+                                <label for="verificationDateFilter">Date:</label>
+                                <input type="date" id="verificationDateFilter" onchange="applyVerificationFilters()">
+                            </div>
+                            
+                            <button onclick="refreshVerificationData()" class="refresh-btn">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+
+                        <div class="verification-table-container">
+                            <table class="verification-table">
+                                <thead>
+                                    <tr>
+                                        <th>Transaction ID</th>
+                                        <th>Student Name</th>
+                                        <th>Roll No</th>
+                                        <th>Phone</th>
+                                        <th>Payment Type</th>
+                                        <th>Amount</th>
+                                        <th>Date & Time</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="verificationTableBody">
+                                    <!-- Transactions will be populated here -->
+                                </tbody>
+                            </table>
+                            
+                            <div id="noTransactions" class="no-data" style="display: none;">
+                                <i class="fas fa-clipboard-list"></i>
+                                <p>No transactions found</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Loading State -->
+                        <div id="verificationLoading" class="loading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>Loading transactions...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scanner Tab -->
+                <div id="scannerTab" class="tab-content">
+                    <div class="scanner-container">
+                        <h3><i class="fas fa-qrcode"></i> QR Code Scanner</h3>
+                        <p class="scanner-note">Use this to scan and validate coupons at the stall</p>
+                        
+                        <div class="scanner-area">
+                            <div id="qr-reader" class="qr-reader"></div>
+                            <div id="scanResult" class="scan-result" style="display: none;">
+                                <!-- Scan results will appear here -->
+                            </div>
+                        </div>
+                        
+                        <div class="scanner-controls">
+                            <button id="startScanBtn" onclick="startScanner()" class="start-scan-btn">
+                                <i class="fas fa-camera"></i> Start Scanner
+                            </button>
+                            <button id="stopScanBtn" onclick="stopScanner()" class="stop-scan-btn" style="display: none;">
+                                <i class="fas fa-stop"></i> Stop Scanner
+                            </button>
+                        </div>
+                        
+                        <!-- Manual Input -->
+                        <div class="manual-input">
+                            <h4>Or Enter Coupon ID Manually</h4>
+                            <div class="manual-form">
+                                <input type="text" id="manualCouponId" placeholder="Enter coupon ID">
+                                <button onclick="validateManualCoupon()" class="validate-btn">
+                                    <i class="fas fa-check"></i> Validate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 College Fest Digital Coupon System</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <!-- Firebase SDK - Traditional Namespace -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-analytics-compat.js"></script>
+    
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJ146eBRZpb9Nay9TbQFXER_0dB9PO6E4",
+            authDomain: "college-fest-547a7.firebaseapp.com",
+            projectId: "college-fest-547a7",
+            storageBucket: "college-fest-547a7.firebasestorage.app",
+            messagingSenderId: "264989879029",
+            appId: "1:264989879029:web:c7635eb1826b7780a733bc",
+            measurementId: "G-P09G3KW25Y"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        // Initialize Analytics (traditional syntax)
+        const analytics = firebase.analytics();
+        
+        // Make analytics available globally for issue coupon tracking
+        window.analytics = analytics;
+    </script>
+    
+    <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

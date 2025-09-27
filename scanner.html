@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner - Digital Coupon System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header scanner-header">
+            <div class="header-content">
+                <h1><i class="fas fa-qrcode"></i> QR Scanner</h1>
+                <p>Scan coupons to validate and mark as used</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="scanner-main-container">
+                <!-- Scanner Area -->
+                <div class="scanner-section">
+                    <div class="scanner-container">
+                        <h2><i class="fas fa-camera"></i> Scan Coupon QR Code</h2>
+                        
+                        <!-- Camera Scanner -->
+                        <div class="camera-container">
+                            <div id="qr-reader" class="qr-reader"></div>
+                            <div id="scannerStatus" class="scanner-status">
+                                <p><i class="fas fa-info-circle"></i> Click "Start Scanner" to begin scanning</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Scanner Controls -->
+                        <div class="scanner-controls">
+                            <button id="startScanBtn" onclick="startScanner()" class="start-scan-btn">
+                                <i class="fas fa-camera"></i> Start Scanner
+                            </button>
+                            <button id="stopScanBtn" onclick="stopScanner()" class="stop-scan-btn" style="display: none;">
+                                <i class="fas fa-stop"></i> Stop Scanner
+                            </button>
+                            <button onclick="switchCamera()" id="switchCameraBtn" class="switch-camera-btn" style="display: none;">
+                                <i class="fas fa-sync-alt"></i> Switch Camera
+                            </button>
+                        </div>
+                        
+                        <!-- Manual Input Alternative -->
+                        <div class="manual-input-section">
+                            <h3><i class="fas fa-keyboard"></i> Or Enter Coupon ID Manually</h3>
+                            <div class="manual-form">
+                                <input type="text" id="manualCouponId" placeholder="Enter coupon ID (e.g., CF2024ABC123)" 
+                                       maxlength="20">
+                                <button onclick="validateManualCoupon()" class="validate-btn">
+                                    <i class="fas fa-check"></i> Validate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="results-section">
+                    <!-- Scan Result -->
+                    <div id="scanResult" class="scan-result" style="display: none;">
+                        <!-- Results will be populated here -->
+                    </div>
+                    
+                    <!-- Recent Scans -->
+                    <div class="recent-scans">
+                        <h3><i class="fas fa-history"></i> Recent Scans</h3>
+                        <div id="recentScansList" class="recent-scans-list">
+                            <div class="no-recent-scans">
+                                <i class="fas fa-clock"></i>
+                                <p>No recent scans</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="index.html" class="quick-action">
+                    <i class="fas fa-home"></i> Home
+                </a>
+                <a href="admin-login.html" class="quick-action">
+                    <i class="fas fa-user-shield"></i> Admin Panel
+                </a>
+                <button onclick="clearRecentScans()" class="quick-action clear-btn">
+                    <i class="fas fa-trash"></i> Clear History
+                </button>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 College Fest Digital Coupon System</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+        <div class="loading-content">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Validating coupon...</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+
+    <!-- Firebase SDK - Traditional Namespace -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    
+    <script>
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyDJ146eBRZpb9Nay9TbQFXER_0dB9PO6E4",
+            authDomain: "college-fest-547a7.firebaseapp.com",
+            projectId: "college-fest-547a7",
+            storageBucket: "college-fest-547a7.firebasestorage.app",
+            messagingSenderId: "264989879029",
+            appId: "1:264989879029:web:c7635eb1826b7780a733bc"
+        };
+        
+        // Initialize Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        // Make Firestore available globally
+        window.db = firebase.firestore();
+    </script>
+    
+    <script src="js/scanner.js"></script>
+</body>
+</html>

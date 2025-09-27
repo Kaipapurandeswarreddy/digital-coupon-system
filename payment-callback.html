@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Processing - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .callback-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 20px 0;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="callback-container">
+        <h2>🔄 Processing Payment</h2>
+        <div class="spinner"></div>
+        <p>Please wait while we verify your payment...</p>
+        <p id="status-message">Checking payment status...</p>
+        
+        <div id="manual-options" style="display: none; margin-top: 30px;">
+            <p>Taking longer than expected?</p>
+            <button onclick="returnToMain()" style="
+                background: #007bff; 
+                color: white; 
+                border: none; 
+                padding: 10px 20px; 
+                border-radius: 5px; 
+                cursor: pointer;
+                margin: 5px;
+            ">Return to Main Page</button>
+        </div>
+    </div>
+
+    <script>
+        // Get transaction ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const transactionId = urlParams.get('txn');
+        const status = urlParams.get('status');
+
+        console.log('Payment callback received:', { transactionId, status });
+
+        // Redirect back to main page with payment status
+        function redirectToMain(paymentStatus) {
+            const mainPageUrl = window.location.origin + window.location.pathname.replace('payment-callback.html', 'index.html');
+            
+            if (paymentStatus === 'success') {
+                // Redirect with success hash
+                window.location.href = mainPageUrl + '#payment_success_' + transactionId;
+            } else {
+                // Redirect with failure hash
+                window.location.href = mainPageUrl + '#payment_failure_' + transactionId;
+            }
+        }
+
+        // Return to main page manually
+        function returnToMain() {
+            const mainPageUrl = window.location.origin + window.location.pathname.replace('payment-callback.html', 'index.html');
+            window.location.href = mainPageUrl;
+        }
+
+        // Process payment callback
+        async function processPaymentCallback() {
+            if (!transactionId) {
+                document.getElementById('status-message').textContent = 'Invalid callback - no transaction ID found';
+                document.getElementById('manual-options').style.display = 'block';
+                return;
+            }
+
+            try {
+                // Try to verify payment with backend
+                const response = await fetch('/api/verify-payment', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ transactionId })
+                });
+
+                if (response.ok) {
+                    const result = await response.json();
+                    
+                    if (result.success) {
+                        document.getElementById('status-message').textContent = '✅ Payment verified! Redirecting...';
+                        setTimeout(() => redirectToMain('success'), 2000);
+                    } else {
+                        document.getElementById('status-message').textContent = '❌ Payment verification failed';
+                        setTimeout(() => redirectToMain('failure'), 2000);
+                    }
+                } else {
+                    throw new Error('API call failed');
+                }
+
+            } catch (error) {
+                console.error('Error verifying payment:', error);
+                
+                // Fallback: redirect to main page for manual verification
+                document.getElementById('status-message').textContent = 'Unable to verify automatically. Redirecting for manual verification...';
+                setTimeout(() => returnToMain(), 3000);
+            }
+        }
+
+        // Show manual options after 10 seconds
+        setTimeout(() => {
+            document.getElementById('manual-options').style.display = 'block';
+        }, 10000);
+
+        // Start processing when page loads
+        window.addEventListener('load', processPaymentCallback);
+    </script>
+</body>
+</html>

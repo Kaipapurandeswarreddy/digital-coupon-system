@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>UPI QR Code Generator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .qr-container {
+            background: white;
+            border: 2px solid #007bff;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .qr-placeholder {
+            width: 200px;
+            height: 200px;
+            border: 2px dashed #007bff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 14px;
+            color: #007bff;
+            text-align: center;
+        }
+        h3 { color: #333; margin-bottom: 10px; }
+        .amount { font-size: 18px; font-weight: bold; color: #28a745; margin: 10px 0; }
+        .upi-id { color: #666; font-weight: 500; }
+        .note { font-size: 12px; color: #666; margin-top: 15px; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="qr-container">
+        <h3>🎉 College Fest Payment</h3>
+        <div class="qr-placeholder">
+            Replace this with your<br>
+            actual UPI QR code<br>
+            📱💳
+        </div>
+        <div class="amount">₹50</div>
+        <div class="upi-id">collegefest@paytm</div>
+        <div class="note">
+            To replace: Create your UPI QR code and save as images/upi-qr.png
+        </div>
+    </div>
+</body>
+</html>

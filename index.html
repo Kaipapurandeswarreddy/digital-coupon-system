@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Coupon System - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-ticket-alt"></i> College Fest Digital Coupons</h1>
+                <p>Get your fest coupons digitally!</p>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="coupon-form-container">
+                <h2>Get Your Digital Coupon</h2>
+                
+                <!-- Student Form -->
+                <form id="couponForm" class="coupon-form">
+                    <div class="form-group">
+                        <label for="name">
+                            <i class="fas fa-user"></i> Full Name
+                        </label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="rollNo">
+                            <i class="fas fa-id-card"></i> Roll No / Student ID
+                        </label>
+                        <input type="text" id="rollNo" name="rollNo" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="paymentType">
+                            <i class="fas fa-credit-card"></i> Payment Type
+                        </label>
+                        <select id="paymentType" name="paymentType" required>
+                            <option value="">Select Payment Method</option>
+                            <option value="UPI">UPI Payment</option>
+                            <option value="Handcash">Hand Cash</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="couponCount">
+                            <i class="fas fa-hashtag"></i> Number of Coupons
+                        </label>
+                        <select id="couponCount" name="couponCount" required>
+                            <option value="">Select Number of Coupons</option>
+                            <option value="1">1 Coupon (₹50)</option>
+                            <option value="2">2 Coupons (₹100)</option>
+                            <option value="3">3 Coupons (₹150)</option>
+                            <option value="4">4 Coupons (₹200)</option>
+                            <option value="5">5 Coupons (₹250)</option>
+                        </select>
+                    </div>
+
+                    <!-- UPI QR Code Section (hidden by default) -->
+                    <div id="upiSection" class="upi-section" style="display: none;">
+                        <div class="payment-info">
+                            <h3><i class="fas fa-qrcode"></i> Scan to Pay</h3>
+                            <div class="upi-qr-container">
+                                <div id="upiQRCode" class="dynamic-qr-container">
+                                    <!-- Dynamic QR code will be generated here -->
+                                    <p style="color: #666; font-style: italic;">Select number of coupons to generate payment QR</p>
+                                </div>
+                                <p class="amount" id="totalAmount">Amount: ₹50</p>
+                                <p class="upi-id">UPI ID: venkataswaramma@ybl</p>
+                            </div>
+                            <p class="payment-note">After payment, click submit to record your coupon(s)</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Submit
+                    </button>
+                </form>
+
+                <!-- Loading State -->
+                <div id="loadingState" class="loading" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Recording your coupon...</p>
+                </div>
+
+                <!-- Coupon Result -->
+                <div id="couponResult" class="coupon-result" style="display: none;">
+                    <!-- Content will be dynamically generated by JavaScript -->
+                </div>
+            </div>
+        </main>
+
+
+
+        <!-- Footer with Admin Links -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2024 College Fest Digital Coupon System</p>
+                <div class="admin-links">
+                    <a href="admin-login.html" class="admin-link">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+    <!-- Font Awesome for icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+    
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Firebase configuration will be imported
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getFirestore, collection, addDoc, serverTimestamp, doc, updateDoc, getDocs, query, orderBy, where } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+        
+        // Import Firebase config
+        import { firebaseConfig } from './js/firebase-config.js';
+        
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        
+        // Make Firebase available globally
+        window.db = db;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.serverTimestamp = serverTimestamp;
+        window.doc = doc;
+        window.updateDoc = updateDoc;
+        window.getDocs = getDocs;
+        window.query = query;
+        window.orderBy = orderBy;
+        window.where = where;
+    </script>
+    
+    <script src="js/student-coupon.js"></script>
+</body>
+</html>

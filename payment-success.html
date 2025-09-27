@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Successful - College Fest</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="success-container">
+        <div class="success-icon">✅</div>
+        <h1>Payment Successful!</h1>
+        <p>Your payment has been processed successfully.</p>
+        <p id="transaction-info"></p>
+        <p>Redirecting you back to generate your coupons...</p>
+        
+        <button onclick="redirectToMain()" style="
+            background: white; 
+            color: #4CAF50; 
+            border: none; 
+            padding: 15px 30px; 
+            border-radius: 5px; 
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 20px;
+        ">Continue to Coupons</button>
+    </div>
+
+    <script>
+        // Get transaction details
+        const urlParams = new URLSearchParams(window.location.search);
+        const transactionId = urlParams.get('txn');
+
+        if (transactionId) {
+            document.getElementById('transaction-info').textContent = 
+                `Transaction ID: ${transactionId}`;
+        }
+
+        function redirectToMain() {
+            const mainPageUrl = window.location.origin + window.location.pathname.replace('payment-success.html', 'index.html');
+            window.location.href = mainPageUrl + '#payment_success_' + transactionId;
+        }
+
+        // Auto redirect after 5 seconds
+        setTimeout(redirectToMain, 5000);
+    </script>
+</body>
+</html>
